@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Basic Redux Store</title>
+
+    </head>
+    <body>
+        <h1>Redux Basic Store Example</h1>
+        <script src="https://unpkg.com/redux@4.2.1/dist/redux.min.js"></script>
+
+        <script>
+            // initial State
+            const initialState={count:0}
+
+            // Reducer Function
+            function counterReducer(state=initialState,action){
+                switch(action.type){
+                    case "INCREMENT":
+                        return {...state,count:state.count+1}
+                    case "DECREMENT":
+                        return {...state,count:state.count-1}
+                        default:
+                            return state
+
+                        }
+            }
+
+            // Create Store
+            const store=Redux.createStore(counterReducer)
+
+            // Subscribe(Listen fors tate)
+            store.subscribe(()=>{
+                console.log("Upated State",store.getState())
+            })
+
+            // Dispatch Action
+            store.dispatch({type:"INCREMENT"})
+            store.dispatch({type:"INCREMENT"})
+            store.dispatch({type:"DECREMENT"})
+
+            // Final Store
+            console.log("Final state:",store.getState())
+        </script>
+    </body>
+</html>
